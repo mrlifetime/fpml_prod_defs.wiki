@@ -29,7 +29,7 @@ Product definitions document comprises of a _header_ structure, counterparty def
 Product definitions are broadly divided into two categories:
 
 1. Single product definitions 
-2. Package trade definitions - package trade definitions describe "pre-canned" package structure that comprise of 2 or more single product definitions
+2. Package trade definitions - package trade definitions describe "pre-canned" package structures that comprise of 2 or more single product definitions
 
 ## Header
 
