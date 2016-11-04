@@ -31,7 +31,7 @@ Product definitions are broadly divided into two categories:
 1. Single product definitions 
 2. Package trade definitions - package trade definitions describe "pre-canned" package structures that comprise of 2 or more single product definitions
 
-[[https://github.com/mrlifetime/fpml_prod_defs/blob/wiki-imgs/img/high_level_view.png|alt=High Level View]]
+[[https://github.com/mrlifetime/fpml_prod_defs/blob/wiki-imgs/high_level_view.png|alt=High Level View]]
 
 ## Header
 
