@@ -18,7 +18,7 @@ The schema is designed with the following main principles in mind:
 
 2. Compatibility and consistency with existing FpML schemas - The schema aims to be consistent in its use of element names, schema design and usage of FpML types. The schema aims to re-use existing FpML structures as much as possible.
 
-3. Clarity over brevity - The schema aims to be clear and verbose even if it means larger message payloads.
+3. Clarity and completeness - The schema aims to be clear and complete even if it means larger message payloads.
 
 4. Prevent duplication - The schema aims to prevent duplicating product definitions where possible. For example, package definitions reference individual component definitions by their product ids where applicable.
 
