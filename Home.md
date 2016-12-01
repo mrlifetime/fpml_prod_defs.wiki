@@ -33,10 +33,23 @@ Product definitions are broadly divided into two categories:
 
 [[https://github.com/mrlifetime/fpml_prod_defs/blob/wiki-imgs/high_level_view.png|alt=High Level View]]
 
+[[https://github.com/mrlifetime/fpml_prod_defs/blob/wiki-imgs/product_definition.png|alt=Product definition]]
+
+In addition to the product definition itself, view provides ways to "annotate" trade conventions:
+
+[[https://github.com/mrlifetime/fpml_prod_defs/blob/wiki-imgs/conventions.png|alt=Conventions]]
+
 ## Header
 
+Defines some basic metadata about the document.
+
 ## Party definitions
+
+Standard FpML party model is used to define parties that are used to describe trade sides. For more information please see [[Encoding trade sides]]. 
 
 ## Single product definitions
 
 ## Package trade definitions
+
+[[https://github.com/mrlifetime/fpml_prod_defs/blob/wiki-imgs/standard_package.png|alt=Standard package]]
+[[https://github.com/mrlifetime/fpml_prod_defs/blob/wiki-imgs/component_product.png|alt=Component product]]
