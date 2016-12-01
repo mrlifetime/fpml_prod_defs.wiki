@@ -26,47 +26,10 @@ In the context of product definitions, this is not sufficient because receiver o
 
 Because of this product definitions view defines additional reference types:
 
-* `tradeSideRelativeToSwapStream` - Defines which `swapStream` governs the side of the trade. This reference refers to the swap stream that acts to define the side of the contract. For example, Fixed-Float swaps typically use the Fixed swap stream for this.
+* `tradeSideRelativeToSwapStream` - Defines which `SwapStream` governs the side of the trade. This reference refers to the swap stream that acts to define the side of the contract. For example, Fixed-Float swaps typically use the Fixed swap stream for this.
 
-### Example fixed-float swap
-`tradeSideRelativeToSwapStream` - will refer to the fixed swap stream.
-Let's assume sender decides to use party1 as payer in all cases for the purpose of defining trade side relationships.
-In this case, `payerPartyReference` will be set to `party1`. 
-Let's say, receiver of the document decides they are `party2`. Receiver can then make following conclusions based on this:
+* `tradeSideRelativeToComponent` - Defines which `ProductComponent` governs the side of the trade. This reference refers to the component defined within the package. For example, 2yr swap leg in a 2y3y5y butterfly. To understand how the side affects the component leg itself, receiver needs to traverse the underlying product definition of the component in question.
 
-* The side of the contract is defined as pay or receive and is based on the side of the fixed leg
-* `payerPartyReference` is `party1`. Hence: because I am `party2`, **when** I trade this contract, **if** `party1` picks Pay, I will be the Receiver and **if** `party1` picks Receiver, I will be the Payer. If the receiver decides they are `party1`, the roles are reversed.
+### Examples
 
-**Assumptions**
-1. Sender always sends `party1` as Payer/Buyer
-2. Receiver decided that they will act as `party2` for the sake of parsing the document
-
-| Product side defined as     | Payer party reference |  Receiver conclusion |
-| ------------- | ------------- | ----- |
-| tradeSideRelativeToSwapStream element referring to `fixedLeg` swapStream | party1 | Product is pay/receive fixed, if counterparty pays fixed, I receive |
-
-### Example float-float 1M v 3M LIBOR swap
-
-**Assumptions**
-Same as above
-
-| Product side defined as     | Payer party reference |  Receiver conclusion |
-| ------------- | ------------- | ----- |
-| tradeSideRelativeToSwapStream element referring to 1M LIBOR `floatingLeg` swapStream | party1 | Product is pay/receive on 1M LIBOR leg, if counterparty pays fixed 1M, I receive 1M |
-
-### Example butterfly swap 2Yv3Yv5Y
-
-For packages similar idea is used but instead trade side is encoded as a reference to the side of a given component. `tradeSideRelativeToComponent` is used for this. Also each component has sides defined.
-
-| Product side defined as     | Payer party on the legs |  Receiver conclusion |
-| ------------- | ------------- | ----- |
-| tradeSideRelativeToComponent element referring to 3Y component | 2Y leg: party2, 3Y leg: party1, 5Y leg: party2 | Product is pay/receive on the 3Y leg and opposite on the other legs. In order to know what it means to "pay on 3Y leg", receiver needs to look at the leg definitions. |
-
-### Example swap versus 5Y bond
-
-In this example, the situation is similar except that swap component will use `PayerReceiver.model` while the bond will use `BuyerSeller.model`. 
-
-| Product side defined as     | Payer party on the legs |  Receiver conclusion |
-| ------------- | ------------- | ----- |
-| tradeSideRelativeToComponent element referring to the swap | swap party1 is payer while 5Y bond party1 is buyer | Product is pay/receive on the swap leg and buy/sell on the bond leg. In order to know what it means to "pay on 5Y swap leg", receiver needs to look at the leg definition. |
-
+[[https://github.com/mrlifetime/fpml_prod_defs/blob/wiki-imgs/trade_side_resolution.png|alt=Trade side resolution diagram]]
