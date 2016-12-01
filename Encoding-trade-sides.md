@@ -27,7 +27,7 @@ In the context of product definitions, this is not sufficient because receiver o
 Because of this product definitions view defines additional reference types:
 
 * `tradeSideRelativeToSwapStream` - Used within a single-leg product definition. Defines which `SwapStream` governs the side of the trade. This reference refers to the swap stream that acts to define the side of the contract. For example, Fixed-Float swaps typically use the Fixed swap stream for this.
-
+This element is also used for single swaptions to define which leg determines "receiver" or "payer". For swaption straddles this field is not used.
 * `tradeSideRelativeToComponent` - Used within the package product definition. Defines which `ProductComponent` governs the side of the trade. This reference refers to the component defined within the package. For example, 2yr swap leg in a 2y3y5y butterfly. To understand how the side affects the component leg itself, receiver needs to traverse the underlying product definition of the component in question.
 
 ### Examples
