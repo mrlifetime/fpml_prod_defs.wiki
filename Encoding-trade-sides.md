@@ -17,7 +17,7 @@ For example, let's say we have 2 parties: `party1` and `party2`. The sender then
 
 Now that we have 2 parties. The sender can start defining trade side relationships.
 
-## Trade side of a single FpML product
+## Encoding the trade side
 
 FpML provides `PayerReceiver.model` and `BuyerSeller.model` and different products use this model to define trade sides.
 For example, a `Swap` uses `PayerReceiver.model` on the `SwapStream` complex type to define who pays and who receives. Similarly, a `Swaption` uses `BuyerSeller.model` to define who is buying and who is selling.
