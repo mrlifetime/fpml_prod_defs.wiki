@@ -6,7 +6,7 @@ There are various rederences and ids available within the definitions document e
 * ComponentProduct `productDefinitionReference` element - Is meant to refer to a component definition that is defined elsewhere within the document. It must only be provided if `isDefinedWithinDocument` element is `true` and a product definition must exist within the document with the provided id.
 * ComponentProduct `componentId` - Is an internal reference id that is used to refer to a component within a `StandardPackage`.
 * StandardPackage `tradeSideRelativeToComponent` - Refers to a component within this package identified by `componentId` attribute, and describes relationship between the side of the whole package and its legs (for more information about encoding trade sides please see [Encoding trade sides](trade sides)).
-* ProductDefinition `tradeSideRelativeToSwapStream` - Refers to a `swapStream` id defined within the swap definition for a given product, and describes relationship between the trade side of the product and its swap streams (for more information about encoding trade sides please see [Encoding trade sides](trade sides)).
+* ProductDefinition `tradeSideRelativeToSwapStream` - Refers to a `swapStream` id defined within the swap definition for a given product, and describes relationship between the trade side of the product and its swap streams (for more information about encoding trade sides please see [Encoding trade sides](Encoding trade sides)).
 
 ## How do I identify all product ids in the package definition?
 
